@@ -1,0 +1,22 @@
+site_name: Mastering React & Next.js for Angular Developers
+theme:
+  name: material
+
+nav:
+  - Home: index.md
+  - Introduction: Introduction.md
+  - Core Foundations:
+      - "Chapter 1 — Components, State, and Lifecycle": Chapter1.md
+      - "Chapter 2 — State and Effects in Action": Chapter2.md
+      - "Chapter 3 — Advanced State Management": Chapter3.md
+      - "Chapter 4 — Performance and Re-renders": Chapter4.md
+  - Building Applications:
+      - "Chapter 5 — Routing and Navigation": Chapter5.md
+      - "Chapter 6 — Forms and User Input": Chapter6.md
+      - "Chapter 7 — Animations and Transitions": Chapter7.md
+      - "Chapter 8 — Testing React & Next.js Apps": Chapter8.md
+  - Going Deeper:
+      - "Chapter 9 — Advanced Next.js Features": Chapter9.md
+      - "Chapter 10 — Architecture Choices": Chapter10.md
+  - Capstone:
+      - "Chapter 11 — Production-Ready Capstone": Chapter11.md
