@@ -1,0 +1,1056 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../Chapter3/">
+      
+      
+        <link rel="next" href="../Chapter5/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.15">
+    
+    
+      
+        <title>Chapter 4 — Performance and Re-renders - Mastering React & Next.js for Angular Developers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-4-performance-and-rendering-strategies" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Mastering React &amp; Next.js for Angular Developers" class="md-header__button md-logo" aria-label="Mastering React & Next.js for Angular Developers" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mastering React & Next.js for Angular Developers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chapter 4 — Performance and Re-renders
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Mastering React &amp; Next.js for Angular Developers" class="md-nav__button md-logo" aria-label="Mastering React & Next.js for Angular Developers" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Mastering React & Next.js for Angular Developers
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Core Foundations
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Core Foundations
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 1 — Components, State, and Lifecycle
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 2 — State and Effects in Action
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 3 — Advanced State Management
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Chapter 4 — Performance and Re-renders
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 4 — Performance and Re-renders
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-angular-onpush-vs-reacts-re-render-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Angular OnPush vs React’s Re-Render Model
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-why-re-renders-happen-in-react" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Why Re-Renders Happen in React
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-preventing-unnecessary-re-renders" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Preventing Unnecessary Re-Renders
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-large-lists-and-virtualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Large Lists and Virtualization
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-measuring-performance-react-profiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Measuring Performance: React Profiler
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-best-practices-and-anti-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Best Practices and Anti-Patterns
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-exercise-optimizing-a-large-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Exercise: Optimizing a Large List
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      ✅ Chapter Recap
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Building Applications
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Building Applications
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 5 — Routing and Navigation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 6 — Forms and User Input
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 7 — Animations and Transitions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 8 — Testing React & Next.js Apps
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Going Deeper
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Going Deeper
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 9 — Advanced Next.js Features
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 10 — Architecture Choices
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Capstone
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Capstone
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 11 — Production-Ready Capstone
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-angular-onpush-vs-reacts-re-render-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Angular OnPush vs React’s Re-Render Model
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-why-re-renders-happen-in-react" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Why Re-Renders Happen in React
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-preventing-unnecessary-re-renders" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Preventing Unnecessary Re-Renders
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-large-lists-and-virtualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Large Lists and Virtualization
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-measuring-performance-react-profiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Measuring Performance: React Profiler
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-best-practices-and-anti-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Best Practices and Anti-Patterns
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-exercise-optimizing-a-large-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Exercise: Optimizing a Large List
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      ✅ Chapter Recap
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="chapter-4-performance-and-rendering-strategies">Chapter 4: Performance and Rendering Strategies</h1>
+<p>By now, you’ve seen how React manages state, context, and server-first data fetching in Next.js. But as applications grow, another dimension becomes critical: <strong>performance</strong>. Senior Angular developers already know the importance of performance tuning. Angular gives you tools like <code>ChangeDetectionStrategy.OnPush</code>, <code>trackBy</code> for <code>*ngFor</code>, and the Angular DevTools profiler. React approaches performance from a different angle.  </p>
+<p>Angular optimizes <em>when to check for changes</em> by controlling the change detection cycle. React, by contrast, always re-renders components when their state or props change, but optimizes <em>how updates are applied</em> through its reconciliation algorithm. To master React performance, you need to understand what causes re-renders, how React decides what to commit to the DOM, and how you can intervene when necessary.  </p>
+<hr />
+<h2 id="1-angular-onpush-vs-reacts-re-render-model">1. Angular OnPush vs React’s Re-Render Model</h2>
+<p>Angular applications run on a zone-based change detection system. By default, Angular will check every component in the tree when something changes. You can optimize this with <code>OnPush</code>, which tells Angular to only check a component when its inputs change.  </p>
+<p>React takes a different path. React’s default behavior is to <strong>re-render a component whenever its state or props change</strong>. At first glance this sounds wasteful. But React’s reconciliation engine compares the new render output with the previous virtual DOM, and only updates the real DOM where differences exist. In other words, Angular minimizes <em>checks</em>, React minimizes <em>commits</em>.  </p>
+<p><strong>Summary:</strong><br />
+- Angular: avoids unnecessary checks with <code>OnPush</code>.<br />
+- React: embraces re-renders but minimizes DOM mutations through reconciliation.<br />
+- Both aim for the same goal: fast UI updates, but with different philosophies.  </p>
+<hr />
+<h2 id="2-why-re-renders-happen-in-react">2. Why Re-Renders Happen in React</h2>
+<p>In React, every call to <code>setState</code> (or <code>dispatch</code> from a reducer) schedules a re-render of that component. Re-rendering means the function component runs again, returning new JSX. If props change, child components re-render too.  </p>
+<p><strong>Under the hood:</strong> React tracks components as fibers in a tree. When a component updates, React marks its fiber as “dirty.” During reconciliation, React walks the tree, re-running render functions and comparing the resulting virtual DOM with the previous snapshot. Only differences are committed to the real DOM. This is why React can afford frequent re-renders — the DOM, not your component function, is the expensive part.  </p>
+<p>But while re-rendering is cheap, it’s not free. A poorly optimized tree, or state lifted too high, can cause large portions of the app to re-render unnecessarily. This is where performance tools come in.  </p>
+<p><strong>Summary:</strong><br />
+- Every state/prop change re-renders the component.<br />
+- Reconciliation ensures only differences hit the DOM.<br />
+- Fiber scheduling can batch, pause, or drop renders to keep the UI responsive.  </p>
+<hr />
+<h2 id="3-preventing-unnecessary-re-renders">3. Preventing Unnecessary Re-Renders</h2>
+<p>Sometimes re-rendering is harmless. But in large apps, or when rendering heavy components (tables, lists, charts), preventing wasted work matters. React provides three main tools:  </p>
+<ol>
+<li><strong><code>React.memo</code></strong><br />
+Wraps a component so it only re-renders if its props have changed shallowly.<br />
+Angular analogy: <code>OnPush</code> change detection.  </li>
+</ol>
+<pre><code class="language-tsx">const UserRow = React.memo(function UserRow({ user, onSelect }) {
+  return &lt;li onClick={() =&gt; onSelect(user.id)}&gt;{user.name}&lt;/li&gt;;
+});
+</code></pre>
+<ol>
+<li><strong><code>useCallback</code></strong><br />
+Memoizes a function so it has a stable reference across renders. Prevents children wrapped in <code>React.memo</code> from re-rendering due to prop identity changes.  </li>
+</ol>
+<pre><code class="language-tsx">const onSelect = useCallback((id) =&gt; setSelected(id), [setSelected]);
+</code></pre>
+<ol>
+<li><strong><code>useMemo</code></strong><br />
+Caches expensive calculations or stabilizes object/array references.  </li>
+</ol>
+<pre><code class="language-tsx">const visible = useMemo(() =&gt; users.filter(u =&gt; u.active), [users]);
+</code></pre>
+<p><strong>Trade-offs:</strong><br />
+- Memoization itself has overhead. Wrapping every component in <code>React.memo</code> is an anti-pattern.<br />
+- Use profiling to decide where these tools make sense.  </p>
+<p><strong>Summary:</strong><br />
+- <code>React.memo</code>: avoid re-renders when props don’t change.<br />
+- <code>useCallback</code>: memoize functions passed to children.<br />
+- <code>useMemo</code>: memoize computed values.<br />
+- Angular analogy: <code>OnPush</code> + <code>trackBy</code>.  </p>
+<hr />
+<h2 id="4-large-lists-and-virtualization">4. Large Lists and Virtualization</h2>
+<p>Rendering a list of 500 or 5,000 items can overwhelm even React’s efficient reconciliation. Angular developers know this too, which is why Angular CDK provides <code>*cdkVirtualFor</code>.  </p>
+<p>React has libraries like <strong><code>react-window</code></strong> and <strong><code>react-virtualized</code></strong>, which only render the rows visible in the viewport. Offscreen items are recycled or unmounted.  </p>
+<p><strong>Under the hood:</strong> Instead of a DOM node for every item, virtualization creates a fixed “window” of DOM nodes and reuses them as you scroll. This dramatically reduces memory and improves scroll performance.  </p>
+<p><strong>Summary:</strong><br />
+- Large lists require virtualization.<br />
+- React-window and react-virtualized are popular solutions.<br />
+- Angular CDK offers a similar feature with <code>*cdkVirtualFor</code>.  </p>
+<hr />
+<h2 id="5-measuring-performance-react-profiler">5. Measuring Performance: React Profiler</h2>
+<p>Optimization without measurement is guesswork. Both Angular and React have profiler tools. Angular DevTools shows change detection cycles; React DevTools includes a <strong>Profiler tab</strong>.  </p>
+<p>The React Profiler lets you:<br />
+- See which components rendered and why.<br />
+- Highlight re-renders in real time.<br />
+- Measure wasted renders before/after applying <code>memo</code>.  </p>
+<p><strong>Summary:</strong><br />
+- Profiling is the only reliable way to know if optimization is needed.<br />
+- React Profiler shows render counts, timings, and causes.<br />
+- Always measure before optimizing.  </p>
+<hr />
+<h2 id="6-best-practices-and-anti-patterns">6. Best Practices and Anti-Patterns</h2>
+<p>✅ Keep state local whenever possible.<br />
+✅ Use <code>memo</code>, <code>useCallback</code>, and <code>useMemo</code> only where profiling shows benefit.<br />
+✅ Split contexts to prevent global re-renders.<br />
+✅ Derive data in render; don’t duplicate it in state.  </p>
+<p>❌ Don’t prematurely optimize.<br />
+❌ Don’t pass new object/array literals inline as props.<br />
+❌ Don’t over-lift state into a global container without reason.  </p>
+<hr />
+<h2 id="7-exercise-optimizing-a-large-list">7. Exercise: Optimizing a Large List</h2>
+<p><strong>Task:</strong> Start with a naïve list of 500 random users (using the RandomUser API). Each row displays name, email, and a “favorite” star toggle.  </p>
+<ol>
+<li>Implement the list without optimizations. Notice how toggling a favorite causes all rows to re-render.  </li>
+<li>Wrap each row in <code>React.memo</code>.  </li>
+<li>Use <code>useCallback</code> to stabilize the <code>onToggleFavorite</code> function.  </li>
+<li>Profile the difference in React DevTools.  </li>
+<li>Stretch: integrate <code>react-window</code> to virtualize the list for smooth scrolling.  </li>
+</ol>
+<p><strong>Angular mapping:</strong><br />
+- Naïve list = <code>*ngFor</code> without <code>trackBy</code>.<br />
+- Optimized with <code>React.memo</code> + <code>useCallback</code> = <code>OnPush</code> + <code>trackBy</code>.<br />
+- Virtualization = Angular CDK’s <code>*cdkVirtualFor</code>.  </p>
+<hr />
+<h2 id="chapter-recap">✅ Chapter Recap</h2>
+<ul>
+<li>Angular optimizes <em>when</em> to check; React optimizes <em>how</em> to update.  </li>
+<li>React re-renders freely, but reconciliation makes DOM updates cheap.  </li>
+<li>Prevent wasted work with <code>React.memo</code>, <code>useCallback</code>, and <code>useMemo</code>.  </li>
+<li>Large lists require virtualization for smooth performance.  </li>
+<li>Profiling is essential: optimize based on evidence, not guesses.  </li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.56ea9cef.min.js"></script>
+      
+    
+  </body>
+</html>

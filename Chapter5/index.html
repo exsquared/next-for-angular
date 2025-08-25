@@ -1,0 +1,1197 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../Chapter4/">
+      
+      
+        <link rel="next" href="../Chapter6/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.15">
+    
+    
+      
+        <title>Chapter 5 — Routing and Navigation - Mastering React & Next.js for Angular Developers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-5-routing-and-navigation-in-nextjs-vs-angular" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Mastering React &amp; Next.js for Angular Developers" class="md-header__button md-logo" aria-label="Mastering React & Next.js for Angular Developers" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mastering React & Next.js for Angular Developers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chapter 5 — Routing and Navigation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Mastering React &amp; Next.js for Angular Developers" class="md-nav__button md-logo" aria-label="Mastering React & Next.js for Angular Developers" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Mastering React & Next.js for Angular Developers
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Core Foundations
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Core Foundations
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 1 — Components, State, and Lifecycle
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 2 — State and Effects in Action
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 3 — Advanced State Management
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 4 — Performance and Re-renders
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Building Applications
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Building Applications
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Chapter 5 — Routing and Navigation
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 5 — Routing and Navigation
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-pages-and-layouts-the-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Pages and Layouts — the basics
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-dynamic-routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Dynamic Routes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Navigation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-data-loading-resolvers-vs-server-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Data Loading — resolvers vs server-first
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-lazy-loading-routes-and-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Lazy Loading — routes and components
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Lazy Loading — routes and components">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#component-level-lazy-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      Component-level lazy loading
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#route-level-loading-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      Route-level loading states
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-middleware-route-guards" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Middleware — route guards
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-advanced-routing-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Advanced Routing Patterns
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-exercise-users-directory-with-detail-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Exercise — Users directory with detail page
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      ✅ Chapter Recap
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 6 — Forms and User Input
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 7 — Animations and Transitions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 8 — Testing React & Next.js Apps
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Going Deeper
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Going Deeper
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 9 — Advanced Next.js Features
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 10 — Architecture Choices
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Capstone
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Capstone
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 11 — Production-Ready Capstone
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-pages-and-layouts-the-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Pages and Layouts — the basics
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-dynamic-routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Dynamic Routes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Navigation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-data-loading-resolvers-vs-server-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Data Loading — resolvers vs server-first
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-lazy-loading-routes-and-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Lazy Loading — routes and components
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Lazy Loading — routes and components">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#component-level-lazy-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      Component-level lazy loading
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#route-level-loading-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      Route-level loading states
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-middleware-route-guards" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Middleware — route guards
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-advanced-routing-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Advanced Routing Patterns
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-exercise-users-directory-with-detail-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Exercise — Users directory with detail page
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      ✅ Chapter Recap
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="chapter-5-routing-and-navigation-in-nextjs-vs-angular">Chapter 5: Routing and Navigation in Next.js vs Angular</h1>
+<p>Routing is one of the places where Angular and Next.js differ most significantly. Angular uses a centralized Router configuration and modules, while Next.js adopts a file-system-based approach: the folder structure under <code>/app</code> <em>is</em> the routing configuration. For Angular developers, this means no <code>Routes</code> arrays or <code>loadChildren</code> declarations—the code tree itself becomes the map of the application.</p>
+<p>In this chapter, we will explore how Next.js handles pages, layouts, dynamic routes, navigation, data loading, and lazy loading. We will also see how middleware acts as a counterpart to Angular’s route guards. Finally, we’ll look at some advanced routing features unique to Next.js, and close with a hands-on exercise building a Users directory with a detail page.</p>
+<hr />
+<h2 id="1-pages-and-layouts-the-basics">1. Pages and Layouts — the basics</h2>
+<p>Angular routing begins with a <code>Routes</code> array that maps paths to components or lazy modules. For example:</p>
+<pre><code class="language-ts">const routes: Routes = [
+  { path: 'dashboard', loadChildren: () =&gt; import('./dashboard/dashboard.module').then(m =&gt; m.DashboardModule) }
+];
+</code></pre>
+<p>In Next.js (App Router), you don’t configure routes in code—you define them in the folder structure:</p>
+<pre><code>app/
+  layout.tsx          ← root layout
+  page.tsx            ← home page: /
+  dashboard/
+    layout.tsx        ← dashboard shell
+    page.tsx          ← /dashboard
+    reports/
+      page.tsx        ← /dashboard/reports
+</code></pre>
+<ul>
+<li><code>page.tsx</code> defines what is rendered at a route.  </li>
+<li><code>layout.tsx</code> persists across child routes, like an Angular parent component with a <code>router-outlet</code>.  </li>
+<li>Nested layouts create section-specific shells.  </li>
+</ul>
+<p><strong>Summary:</strong><br />
+- Angular centralizes route config; Next.js distributes it across the file tree.<br />
+- Layouts act like Angular’s persistent <code>router-outlet</code> wrappers.  </p>
+<hr />
+<h2 id="2-dynamic-routes">2. Dynamic Routes</h2>
+<p>Angular expresses route params with <code>:id</code> (e.g., <code>path: 'users/:id'</code>). In Next.js, dynamic segments are encoded by square brackets in folder names:</p>
+<pre><code>app/
+  users/
+    [id]/
+      page.tsx     ← matches /users/123 with params.id = '123'
+</code></pre>
+<ul>
+<li>Catch-all routes: <code>[...slug]</code>.  </li>
+<li>Params are passed into Server Components as <code>params</code>, and into Client Components via <code>useParams()</code> from <code>next/navigation</code>.  </li>
+</ul>
+<p><strong>Summary:</strong><br />
+- Angular: <code>:id</code>.<br />
+- Next.js: <code>[id]</code> folders.<br />
+- Both frameworks compile these into matchers; Next.js does it at build time.  </p>
+<hr />
+<h2 id="3-navigation">3. Navigation</h2>
+<p>Angular provides <code>[routerLink]</code> in templates and <code>Router.navigate()</code> imperatively. Next.js has two equivalents:  </p>
+<ul>
+<li><code>&lt;Link&gt;</code>: declarative, preferred, and automatically prefetches the target route when visible in the viewport.  </li>
+<li><code>useRouter()</code>: imperative hook for programmatic navigation.  </li>
+</ul>
+<pre><code class="language-tsx">import Link from 'next/link';
+&lt;Link href=&quot;/dashboard/reports&quot;&gt;Reports&lt;/Link&gt;
+</code></pre>
+<pre><code class="language-tsx">'use client';
+import { useRouter } from 'next/navigation';
+
+const router = useRouter();
+router.push(`/users/${id}`);
+</code></pre>
+<p><strong>Summary:</strong><br />
+- Use <code>&lt;Link&gt;</code> for navigation (it prefetches).<br />
+- Use <code>useRouter()</code> for imperative navigation.  </p>
+<hr />
+<h2 id="4-data-loading-resolvers-vs-server-first">4. Data Loading — resolvers vs server-first</h2>
+<p>In Angular, resolvers fetch data before activating a route. Next.js takes a server-first approach: Server Components are async by default, so you can <code>await fetch()</code> right in your route component:</p>
+<pre><code class="language-tsx">// app/users/page.tsx
+export default async function UsersPage() {
+  const res = await fetch('https://randomuser.me/api/?results=20', { next: { revalidate: 300 } });
+  const data = await res.json();
+  return &lt;UsersTable initialUsers={data.results} /&gt;;
+}
+</code></pre>
+<p>This means the server fetches data, renders HTML, and streams it to the browser. You can then hand data to a Client Component for interactivity.</p>
+<p><strong>Summary:</strong><br />
+- Angular: separate resolver classes.<br />
+- Next.js: data loading built into Server Components.<br />
+- Avoid fetching initial route data in <code>useEffect</code>—it delays rendering and harms SEO.  </p>
+<hr />
+<h2 id="5-lazy-loading-routes-and-components">5. Lazy Loading — routes and components</h2>
+<p>Angular requires explicit lazy modules (<code>loadChildren</code>). Next.js is lazy by default:</p>
+<ul>
+<li>Each route segment (<code>page.tsx</code>, <code>layout.tsx</code>) is <strong>code-split</strong> automatically. Visiting <code>/dashboard</code> only loads its chunk.  </li>
+<li><code>&lt;Link&gt;</code> prefetches assets in the viewport, similar to Angular’s preloading strategies.  </li>
+</ul>
+<h3 id="component-level-lazy-loading">Component-level lazy loading</h3>
+<p>For heavy widgets (charts, editors), you can lazy load with <code>next/dynamic</code>:</p>
+<pre><code class="language-tsx">import dynamic from 'next/dynamic';
+const HeavyChart = dynamic(() =&gt; import('./HeavyChart'), {
+  ssr: false,
+  loading: () =&gt; &lt;p&gt;Loading chart…&lt;/p&gt;,
+});
+
+export default function ReportsPage() {
+  return &lt;HeavyChart /&gt;;
+}
+</code></pre>
+<p>Or with React’s built-in <code>lazy</code> + <code>Suspense</code>:</p>
+<pre><code class="language-tsx">'use client';
+import { Suspense, lazy } from 'react';
+
+const Editor = lazy(() =&gt; import('./Editor'));
+
+export default function ArticleEditor() {
+  return (
+    &lt;Suspense fallback={&lt;p&gt;Loading editor…&lt;/p&gt;}&gt;
+      &lt;Editor /&gt;
+    &lt;/Suspense&gt;
+  );
+}
+</code></pre>
+<h3 id="route-level-loading-states">Route-level loading states</h3>
+<p>Place a <code>loading.tsx</code> in a segment to show a skeleton while that segment loads:</p>
+<pre><code>app/
+  dashboard/
+    loading.tsx     ← skeleton during server fetch or code split
+    page.tsx
+</code></pre>
+<p>This is the Next.js analogue to Angular’s route-level loading indicators.</p>
+<p><strong>Summary:</strong><br />
+- Route-level lazy loading: automatic.<br />
+- Component-level: <code>next/dynamic</code> or <code>React.lazy</code> + <code>Suspense</code>.<br />
+- <code>loading.tsx</code> provides UX skeletons while segments load.  </p>
+<hr />
+<h2 id="6-middleware-route-guards">6. Middleware — route guards</h2>
+<p>Angular has guards like <code>canActivate</code> and <code>canLoad</code>. Next.js uses <code>middleware.ts</code> at the root or inside a route group. Middleware runs before the request resolves—at the edge or server—so you can redirect or block.</p>
+<pre><code class="language-ts">// middleware.ts
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+
+export function middleware(req: NextRequest) {
+  const isLoggedIn = Boolean(req.cookies.get('auth'));
+  if (!isLoggedIn &amp;&amp; req.nextUrl.pathname.startsWith('/dashboard')) {
+    return NextResponse.redirect(new URL('/login', req.url));
+  }
+  return NextResponse.next();
+}
+</code></pre>
+<p><strong>Summary:</strong><br />
+- Middleware ≈ Angular route guards.<br />
+- Runs server-side; can’t access React state, but can read cookies/headers.  </p>
+<hr />
+<h2 id="7-advanced-routing-patterns">7. Advanced Routing Patterns</h2>
+<p>Next.js goes beyond Angular with advanced patterns:</p>
+<ul>
+<li><strong>Parallel routes</strong>: render multiple independent slots at one URL (e.g., inbox + preview).  </li>
+<li><strong>Intercepting routes</strong>: show a route as a modal overlay without leaving the current page (like Angular auxiliary routes).  </li>
+</ul>
+<p>These patterns are powerful but should be used intentionally—they can complicate state flow.  </p>
+<hr />
+<h2 id="8-exercise-users-directory-with-detail-page">8. Exercise — Users directory with detail page</h2>
+<p><strong>Goal:</strong> Build a users area using the Random User API.  </p>
+<p><strong>Requirements:</strong><br />
+1. <code>app/users/layout.tsx</code>: sidebar + nested outlet.<br />
+2. <code>app/users/page.tsx</code> (Server Component): fetch first 20 users, show list with links to <code>/users/[uuid]</code>.<br />
+3. <code>app/users/[uuid]/page.tsx</code> (Server Component): fetch single user by UUID (or filter list), show details.<br />
+4. <code>app/users/loading.tsx</code>: skeleton while list or detail loads.<br />
+5. Add a heavy widget (chart, editor) on detail page using <code>next/dynamic</code>.<br />
+6. Add <code>middleware.ts</code>: redirect to <code>/login</code> if no <code>auth</code> cookie for <code>/users/...</code>.  </p>
+<p><strong>Angular mapping:</strong><br />
+- Resolver → Server Component fetch.<br />
+- <code>canLoad</code>/<code>canActivate</code> → Middleware.<br />
+- Lazy module → automatic code split + <code>next/dynamic</code>.  </p>
+<hr />
+<h2 id="chapter-recap">✅ Chapter Recap</h2>
+<ul>
+<li>Angular Router: centralized config; Next.js Router: file system.  </li>
+<li>Layouts in Next.js are persistent shells, like Angular parents with <code>router-outlet</code>.  </li>
+<li>Dynamic routes: <code>:id</code> in Angular vs <code>[id]</code> in Next.js.  </li>
+<li>Navigation: Angular’s <code>[routerLink]</code> vs Next.js <code>&lt;Link&gt;</code>; <code>Router.navigate()</code> vs <code>useRouter()</code>.  </li>
+<li>Data loading: Angular resolvers vs Next.js Server Components.  </li>
+<li>Lazy loading: explicit modules in Angular vs automatic per route in Next.js.  </li>
+<li>Component lazy: <code>next/dynamic</code> or <code>React.lazy</code> + <code>Suspense</code>.  </li>
+<li>Middleware: guards at the server/edge level.  </li>
+<li>Advanced: parallel and intercepting routes.  </li>
+<li>Exercise: Users directory with detail page, skeletons, middleware, and lazy widget.  </li>
+</ul>
+<hr />
+<p>ℹ️ <strong>Note:</strong> Next.js also optimizes images and static assets (<code>next/image</code>, CDN caching). These are crucial for production polish, but we will cover them in the Capstone chapter alongside performance, SEO, and deployment considerations.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.56ea9cef.min.js"></script>
+      
+    
+  </body>
+</html>

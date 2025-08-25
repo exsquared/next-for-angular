@@ -1,0 +1,1268 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../Chapter10/">
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.15">
+    
+    
+      
+        <title>Chapter 11 — Production-Ready Capstone - Mastering React & Next.js for Angular Developers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-11-capstone-building-a-production-ready-nextjs-application" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Mastering React &amp; Next.js for Angular Developers" class="md-header__button md-logo" aria-label="Mastering React & Next.js for Angular Developers" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mastering React & Next.js for Angular Developers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chapter 11 — Production-Ready Capstone
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Mastering React &amp; Next.js for Angular Developers" class="md-nav__button md-logo" aria-label="Mastering React & Next.js for Angular Developers" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Mastering React & Next.js for Angular Developers
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Core Foundations
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Core Foundations
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 1 — Components, State, and Lifecycle
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 2 — State and Effects in Action
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 3 — Advanced State Management
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 4 — Performance and Re-renders
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Building Applications
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Building Applications
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 5 — Routing and Navigation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 6 — Forms and User Input
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 7 — Animations and Transitions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 8 — Testing React & Next.js Apps
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Going Deeper
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Going Deeper
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 9 — Advanced Next.js Features
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 10 — Architecture Choices
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Capstone
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Capstone
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Chapter 11 — Production-Ready Capstone
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 11 — Production-Ready Capstone
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#setting-the-stage-our-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      Setting the Stage: Our Application
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-project-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1: Project Setup
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-building-the-user-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2: Building the User Directory
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 2: Building the User Directory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fetching-users-with-ssr" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fetching Users with SSR
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pagination-and-client-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pagination and Client State
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-user-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3: User Profiles
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-blog-system-with-server-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 4: Blog System with Server Actions
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4: Blog System with Server Actions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-a-post" class="md-nav__link">
+    <span class="md-ellipsis">
+      Creating a Post
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      Comments
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-cross-cutting-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 5: Cross-Cutting Features
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 5: Cross-Cutting Features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      Authentication
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      Error Boundaries
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#animations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Animations
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-testing-the-capstone" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 6: Testing the Capstone
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-deployment-and-production-hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 7: Deployment and Production Hardening
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-reflection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Reflection
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#setting-the-stage-our-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      Setting the Stage: Our Application
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-project-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1: Project Setup
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-building-the-user-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2: Building the User Directory
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 2: Building the User Directory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fetching-users-with-ssr" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fetching Users with SSR
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pagination-and-client-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pagination and Client State
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-user-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3: User Profiles
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-blog-system-with-server-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 4: Blog System with Server Actions
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4: Blog System with Server Actions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-a-post" class="md-nav__link">
+    <span class="md-ellipsis">
+      Creating a Post
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      Comments
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-cross-cutting-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 5: Cross-Cutting Features
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 5: Cross-Cutting Features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      Authentication
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      Error Boundaries
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#animations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Animations
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-testing-the-capstone" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 6: Testing the Capstone
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-deployment-and-production-hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 7: Deployment and Production Hardening
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-reflection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Reflection
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="chapter-11-capstone-building-a-production-ready-nextjs-application">Chapter 11: Capstone — Building a Production-Ready Next.js Application</h1>
+<p>By now, we’ve explored how React and Next.js map to Angular’s world: from components, state, and lifecycle hooks to routing, SSR, error handling, testing, and even architecture choices. But learning is never complete until you bring all the concepts together into a <strong>real application</strong>. That’s what this chapter is about: building a <strong>production-ready app</strong> that demonstrates best practices end-to-end.</p>
+<p>Angular developers will recognize this as the equivalent of putting together modules, services, resolvers, and guards into one cohesive project. The difference with Next.js is that we not only build the frontend, but also leverage its server-side features — Route Handlers, Server Actions, Suspense, and caching — all while deciding which logic belongs in Next.js vs in a Node.js BFF.</p>
+<hr />
+<h2 id="setting-the-stage-our-application">Setting the Stage: Our Application</h2>
+<p>The application we’ll build is a <strong>User Directory + Blog System</strong>:</p>
+<ul>
+<li><strong>User Directory</strong>: Fetch users from the <a href="https://randomuser.me/">Random User API</a>, display them in a paginated, searchable list, and allow navigation to a detail page.</li>
+<li><strong>Blog System</strong>: Users can create posts and comments using Server Actions. Posts are cached and revalidated so changes appear immediately.</li>
+<li><strong>Cross-cutting features</strong>: authentication, error boundaries, skeleton loading, animations, and tests.</li>
+</ul>
+<p>The goal is not to build a toy demo, but a <strong>mini production application</strong> that demonstrates real-world concerns: caching, error handling, testing strategy, and deployment readiness.</p>
+<hr />
+<h2 id="step-1-project-setup">Step 1: Project Setup</h2>
+<p>The repo will use a <strong>monorepo layout</strong> (like Nx in Angular projects) to separate concerns:</p>
+<pre><code>/apps
+  /web-next   # Next.js app
+  /bff        # Node.js BFF (for shared contracts or multi-client APIs)
+/packages
+  /contracts  # Shared API types/schemas
+  /ui         # Reusable components
+</code></pre>
+<p>From day one, we set up TypeScript strict mode, ESLint, Prettier, and unit test scaffolding with Jest. CI/CD pipelines lint, test, and typecheck on every commit. Senior teams know that production readiness begins at setup, not at the end.</p>
+<hr />
+<h2 id="step-2-building-the-user-directory">Step 2: Building the User Directory</h2>
+<h3 id="fetching-users-with-ssr">Fetching Users with SSR</h3>
+<p>In Angular, you might use a Resolver to fetch users before a route activates. In Next.js, we fetch data in a Server Component:</p>
+<pre><code class="language-tsx">// app/users/page.tsx
+export default async function UsersPage() {
+  const res = await fetch('https://randomuser.me/api/?results=20', {
+    next: { revalidate: 60, tags: ['users'] },
+  });
+  const data = await res.json();
+  return &lt;UsersTable initialUsers={data.results} /&gt;;
+}
+</code></pre>
+<p>This page is statically generated (ISR) and revalidated every 60 seconds. By tagging the fetch, we can later invalidate the cache when mutations occur.</p>
+<h3 id="pagination-and-client-state">Pagination and Client State</h3>
+<p>We combine SSR with client-side pagination:</p>
+<pre><code class="language-tsx">'use client';
+import { useState } from 'react';
+
+export function UsersTable({ initialUsers }) {
+  const [users, setUsers] = useState(initialUsers);
+
+  async function loadMore() {
+    const res = await fetch('/api/users?page=2');
+    const more = await res.json();
+    setUsers([...users, ...more]);
+  }
+
+  return (
+    &lt;&gt;
+      &lt;table&gt;{/* render rows */}&lt;/table&gt;
+      &lt;button onClick={loadMore}&gt;Load More&lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre>
+<p>Notice the blend: initial data is server-rendered, additional data is fetched dynamically. This is the hybrid approach Angular developers know as “SSR + client hydration,” but made simpler.</p>
+<hr />
+<h2 id="step-3-user-profiles">Step 3: User Profiles</h2>
+<p>Dynamic routes in Next.js mirror Angular’s route parameters:</p>
+<pre><code class="language-tsx">// app/users/[id]/page.tsx
+export default async function UserDetail({ params }) {
+  const res = await fetch(`https://randomuser.me/api/?seed=${params.id}`);
+  const data = await res.json();
+  return &lt;UserProfile user={data.results[0]} /&gt;;
+}
+</code></pre>
+<p>We wrap sections in <code>&lt;Suspense&gt;</code> and show skeleton placeholders until data streams in. Angular devs will see the parallel with async pipe loading templates — except Next.js does it at the framework level with streaming.</p>
+<hr />
+<h2 id="step-4-blog-system-with-server-actions">Step 4: Blog System with Server Actions</h2>
+<h3 id="creating-a-post">Creating a Post</h3>
+<p>In Angular, you’d inject a service and call <code>postService.create()</code>. In Next.js, we use <strong>Server Actions</strong>:</p>
+<pre><code class="language-tsx">// app/blog/actions.ts
+'use server';
+import { revalidateTag } from 'next/cache';
+
+export async function createPost(formData: FormData) {
+  const title = formData.get('title') as string;
+  // Persist post (mock DB or API)
+  revalidateTag('posts');
+}
+</code></pre>
+<pre><code class="language-tsx">// app/blog/new/page.tsx
+&lt;form action={createPost}&gt;
+  &lt;input name=&quot;title&quot; placeholder=&quot;Title&quot; /&gt;
+  &lt;textarea name=&quot;content&quot; placeholder=&quot;Content&quot;&gt;&lt;/textarea&gt;
+  &lt;button type=&quot;submit&quot;&gt;Publish&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+<p>The magic: no client fetch code, no duplication. The Server Action runs on the server, persists data, and revalidates the posts cache.</p>
+<h3 id="comments">Comments</h3>
+<p>Comments work the same way, scoped to a post. Each submission invalidates the cache so the comments list refreshes. This is Angular’s async validator + NgRx cache invalidation combined into a single framework primitive.</p>
+<hr />
+<h2 id="step-5-cross-cutting-features">Step 5: Cross-Cutting Features</h2>
+<h3 id="authentication">Authentication</h3>
+<ul>
+<li>Middleware (<code>middleware.ts</code>) checks for a cookie and redirects to login if absent.  </li>
+<li>The BFF issues/validates JWTs.  </li>
+<li>Next.js Route Handlers proxy authenticated requests with headers set.</li>
+</ul>
+<h3 id="error-boundaries">Error Boundaries</h3>
+<ul>
+<li><code>app/blog/error.tsx</code> handles failures in the blog section.  </li>
+<li><code>app/not-found.tsx</code> renders for missing routes.  </li>
+<li>Angular’s global <code>ErrorHandler</code> maps here to localized error components.</li>
+</ul>
+<h3 id="animations">Animations</h3>
+<ul>
+<li>Framer Motion for route transitions (<code>AnimatePresence</code>).  </li>
+<li>Skeleton shimmer CSS for loading states.  </li>
+</ul>
+<hr />
+<h2 id="step-6-testing-the-capstone">Step 6: Testing the Capstone</h2>
+<ul>
+<li><strong>Unit tests</strong>: UserCard renders name/email.  </li>
+<li><strong>Integration tests</strong>: UsersPage loads mocked API with MSW.  </li>
+<li><strong>E2E tests</strong>: Blog creation flow in Playwright (login → new post → comment).  </li>
+<li><strong>Contract tests</strong>: BFF validates Random User API shape.  </li>
+</ul>
+<p>Angular teams familiar with TestBed will appreciate how React Testing Library emphasizes testing <em>behavior</em> instead of implementation.</p>
+<hr />
+<h2 id="step-7-deployment-and-production-hardening">Step 7: Deployment and Production Hardening</h2>
+<ul>
+<li><strong>Next.js frontend</strong>: deploy to Vercel (leveraging ISR/Edge).  </li>
+<li><strong>BFF</strong>: deploy to Kubernetes or Cloud Run, separate scaling from FE.  </li>
+<li><strong>Backend services</strong>: remain in private network.  </li>
+<li><strong>Monitoring</strong>: OpenTelemetry traces across FE → BFF → backend.  </li>
+<li><strong>Feature flags</strong>: toggle blog publishing via config service.  </li>
+<li><strong>Security</strong>: CSP headers, CSRF for cookie flows, rate limiting in BFF.  </li>
+</ul>
+<p>Angular devs will note: this is like deploying Angular app to CDN + Node BFF on server + backend microservices — only with Next.js, the frontend is also a mini server.</p>
+<hr />
+<h2 id="final-reflection">Final Reflection</h2>
+<p>The capstone illustrates that Next.js is not just a frontend framework. It can act as presentation, adapter, and even a lightweight BFF. But the key lesson is <strong>knowing the boundaries</strong>: keep business logic and cross-client contracts in the BFF, while letting Next.js handle page-specific glue and caching.  </p>
+<p>By building this application, we’ve tied together every major concept: rendering, routing, forms, animations, error handling, testing, architecture, and deployment. Angular developers who master this flow will find themselves fully at home in Next.js’s world — and ready to ship production-grade apps with confidence.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.56ea9cef.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1031 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../Chapter9/">
+      
+      
+        <link rel="next" href="../Chapter11/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.15">
+    
+    
+      
+        <title>Chapter 10 — Architecture Choices - Mastering React & Next.js for Angular Developers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-10-architecture-choices-nextjs-bff-and-backend-apis" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Mastering React &amp; Next.js for Angular Developers" class="md-header__button md-logo" aria-label="Mastering React & Next.js for Angular Developers" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mastering React & Next.js for Angular Developers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chapter 10 — Architecture Choices
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Mastering React &amp; Next.js for Angular Developers" class="md-nav__button md-logo" aria-label="Mastering React & Next.js for Angular Developers" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Mastering React & Next.js for Angular Developers
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Core Foundations
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Core Foundations
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 1 — Components, State, and Lifecycle
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 2 — State and Effects in Action
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 3 — Advanced State Management
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 4 — Performance and Re-renders
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Building Applications
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Building Applications
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 5 — Routing and Navigation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 6 — Forms and User Input
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 7 — Animations and Transitions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 8 — Testing React & Next.js Apps
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Going Deeper
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Going Deeper
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 9 — Advanced Next.js Features
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Chapter 10 — Architecture Choices
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 10 — Architecture Choices
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#when-nextjs-is-enough-as-a-bff" class="md-nav__link">
+    <span class="md-ellipsis">
+      When Next.js Is Enough as a BFF
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-keep-a-separate-bff-in-nodejs" class="md-nav__link">
+    <span class="md-ellipsis">
+      When to Keep a Separate BFF in Node.js
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-pragmatic-hybrid-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      A Pragmatic Hybrid Model
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example Flow
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anti-patterns-to-avoid" class="md-nav__link">
+    <span class="md-ellipsis">
+      Anti-Patterns to Avoid
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-repo-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Recommended Repo Structure
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      Recap
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Capstone
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Capstone
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 11 — Production-Ready Capstone
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#when-nextjs-is-enough-as-a-bff" class="md-nav__link">
+    <span class="md-ellipsis">
+      When Next.js Is Enough as a BFF
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-keep-a-separate-bff-in-nodejs" class="md-nav__link">
+    <span class="md-ellipsis">
+      When to Keep a Separate BFF in Node.js
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-pragmatic-hybrid-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      A Pragmatic Hybrid Model
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example Flow
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anti-patterns-to-avoid" class="md-nav__link">
+    <span class="md-ellipsis">
+      Anti-Patterns to Avoid
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-repo-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Recommended Repo Structure
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      Recap
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="chapter-10-architecture-choices-nextjs-bff-and-backend-apis">Chapter 10: Architecture Choices — Next.js, BFF, and Backend APIs</h1>
+<p>When you build applications with React or Angular, the architecture usually follows a familiar pattern. The frontend is responsible for rendering the user interface and orchestrating client-side state. A Backend-for-Frontend (BFF) layer, often built in Node.js or Nest.js, sits in the middle. Its job is to adapt backend APIs into a client-friendly shape, enforce policies, and standardize error handling. Finally, one or more backend services provide the actual domain logic, data integrity, and persis...</p>
+<p>This <strong>three-tier structure</strong> — frontend → BFF → backend — has become the standard because it scales well across teams. The BFF protects the frontend from backend changes, gives mobile and web apps a shared contract, and centralizes concerns like authentication, rate-limiting, and caching.  </p>
+<p>But Next.js complicates this picture. Unlike a plain React SPA, a Next.js application is not just a frontend. It runs on the server, too. With features like <strong>Route Handlers</strong>, <strong>Server Actions</strong>, <strong>middleware</strong>, and <strong>data caching with revalidation</strong>, Next.js allows you to perform tasks that traditionally lived in the BFF layer. Suddenly, your frontend project can authenticate users, call third-party APIs from the server, normalize responses, and even manage caching policies — all without leaving the Next.js repo.  </p>
+<p>This raises important architectural questions. Should you continue to maintain a separate BFF when Next.js seems to offer many of the same capabilities? Is it a good practice to embed BFF logic directly in Next.js, or is it safer to keep responsibilities separate?  </p>
+<p>In this chapter, we’ll explore those questions. We’ll look at:  </p>
+<ul>
+<li>How the <strong>traditional React/Angular + BFF architecture</strong> works and why it became the norm.  </li>
+<li>What <strong>Next.js adds to the picture</strong> with its server-side features.  </li>
+<li>The pros and cons of putting BFF logic directly in Next.js.  </li>
+<li>A pragmatic hybrid model that balances flexibility with clear separation of concerns.  </li>
+</ul>
+<p>By the end, you’ll have a framework for deciding when to lean on Next.js’s built-in server capabilities, and when to keep a dedicated BFF in Node.js.  </p>
+<hr />
+<h2 id="when-nextjs-is-enough-as-a-bff">When Next.js Is Enough as a BFF</h2>
+<p>For page-scoped logic, Next.js Route Handlers and Server Actions are an excellent fit.  </p>
+<p>Imagine a dashboard page that needs data from two upstream APIs, with some light transformation and an auth check. In Angular, you would call a BFF endpoint to aggregate these. In Next.js, you can colocate the aggregation right next to the page:</p>
+<pre><code class="language-tsx">// app/api/dashboard/route.ts
+import { NextResponse } from 'next/server';
+
+export async function GET() {
+  const [users, stats] = await Promise.all([
+    fetch('https://api.example.com/users').then(r =&gt; r.json()),
+    fetch('https://api.example.com/stats').then(r =&gt; r.json())
+  ]);
+  return NextResponse.json({ users, stats });
+}
+</code></pre>
+<p>This approach reduces boilerplate. The <strong>Next.js app becomes its own mini BFF</strong>, shaping the response for its own pages.<br />
+It works especially well when:<br />
+- Only the web frontend consumes this data.<br />
+- The transformation is lightweight and tightly coupled to UI needs.<br />
+- You want to leverage Next.js’s cache and revalidation directly.  </p>
+<hr />
+<h2 id="when-to-keep-a-separate-bff-in-nodejs">When to Keep a Separate BFF in Node.js</h2>
+<p>But not all logic belongs in Next.js. Consider scenarios where:  </p>
+<ul>
+<li><strong>Multiple clients need the same contract</strong> (web, mobile, partner apps).  </li>
+<li><strong>Business rules or compliance</strong> must be enforced consistently (quotas, pricing, approvals).  </li>
+<li><strong>Long-running tasks</strong> (file processing, queues, WebSockets) exceed the limits of serverless runtimes.  </li>
+<li><strong>Organization boundaries</strong> require APIs to be versioned, audited, or deployed independently.  </li>
+</ul>
+<p>In these cases, a dedicated BFF is still the right home. Next.js should act as the <em>consumer</em> of the BFF, not its replacement.  </p>
+<p>Angular developers will recognize this separation: just like Angular would not embed business rules directly in a component, Next.js should not absorb all backend logic.  </p>
+<hr />
+<h2 id="a-pragmatic-hybrid-model">A Pragmatic Hybrid Model</h2>
+<p>The most effective architecture for many teams is a <strong>hybrid</strong>:  </p>
+<ul>
+<li><strong>Next.js</strong> handles rendering and page-scoped glue. It can aggregate a couple of APIs, add auth headers, and set cache tags.  </li>
+<li><strong>BFF (Node.js)</strong> provides stable, versioned contracts for all frontends. It owns cross-cutting concerns: auth, validation, rate-limiting, and error normalization.  </li>
+<li><strong>Backend APIs</strong> remain authoritative for domain logic and persistence.  </li>
+</ul>
+<p>This way, Next.js is empowered to move quickly without turning into a “backend in disguise,” and the BFF continues to provide stability and reuse.</p>
+<hr />
+<h2 id="example-flow">Example Flow</h2>
+<p>Let’s trace a user list request in this hybrid world:</p>
+<ol>
+<li><strong>Next.js page</strong> fetches <code>/api/users</code> (Route Handler).  </li>
+<li>The Route Handler calls the <strong>BFF</strong> (<code>/v1/users</code>) with the user’s auth token.  </li>
+<li>The <strong>BFF</strong> aggregates from the user service and metadata service, applies policies, and normalizes errors.  </li>
+<li>The <strong>backend services</strong> provide raw data (users, metadata).  </li>
+</ol>
+<p>The frontend enjoys a fast, cacheable API that speaks exactly the shape it needs. The BFF ensures consistent rules across all clients. The backend remains clean, focused on domain invariants.</p>
+<hr />
+<h2 id="anti-patterns-to-avoid">Anti-Patterns to Avoid</h2>
+<p>It’s easy to misuse Next.js’s server features. Common pitfalls include:</p>
+<ul>
+<li><strong>Pushing business rules into Route Handlers</strong> “just for now” — they never move and soon mobile needs them.  </li>
+<li><strong>Skipping a BFF entirely</strong> and letting the frontend call every backend directly — leading to brittle UIs and duplicated logic.  </li>
+<li><strong>Overloading Next.js</strong> with long-running jobs, WebSockets, or background tasks — stretching it beyond its runtime limits.  </li>
+</ul>
+<p>Angular veterans know the danger of bloated components. In Next.js, bloated Route Handlers are the same trap.</p>
+<hr />
+<h2 id="recommended-repo-structure">Recommended Repo Structure</h2>
+<p>For teams that want a clear separation, a monorepo layout works well:</p>
+<pre><code>/apps
+  /web-next        # Next.js frontend (Route Handlers only for page glue)
+  /bff             # Node/Nest.js service
+  /mobile          # (if you have React Native)
+/packages
+  /contracts       # OpenAPI/GraphQL schema + generated clients
+  /ui              # shared UI components
+</code></pre>
+<ul>
+<li>Frontends import typed clients from <code>/packages/contracts</code>.  </li>
+<li>The BFF owns the contract and normalizes errors.  </li>
+<li>Next.js consumes BFF APIs and adds page-scoped caching/revalidation.  </li>
+</ul>
+<hr />
+<h2 id="recap">Recap</h2>
+<p>Next.js’s server features are powerful, but they are not a wholesale replacement for a dedicated BFF. The right approach is contextual:</p>
+<ul>
+<li>Use <strong>Next.js Route Handlers/Server Actions</strong> for page-scoped glue and UI-focused caching.  </li>
+<li>Keep a <strong>separate Node.js BFF</strong> for shared contracts, business rules, and multiple clients.  </li>
+<li>Let <strong>Backend APIs</strong> own the domain.  </li>
+</ul>
+<p>In short: Next.js is an excellent adapter; Node.js BFF remains the contract keeper; backend services are the source of truth. Keeping these boundaries clear helps you scale systems — and teams — without losing control.  </p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.56ea9cef.min.js"></script>
+      
+    
+  </body>
+</html>

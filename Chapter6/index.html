@@ -1,0 +1,1214 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../Chapter5/">
+      
+      
+        <link rel="next" href="../Chapter7/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.15">
+    
+    
+      
+        <title>Chapter 6 — Forms and User Input - Mastering React & Next.js for Angular Developers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-6-forms-user-input" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Mastering React &amp; Next.js for Angular Developers" class="md-header__button md-logo" aria-label="Mastering React & Next.js for Angular Developers" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mastering React & Next.js for Angular Developers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chapter 6 — Forms and User Input
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Mastering React &amp; Next.js for Angular Developers" class="md-nav__button md-logo" aria-label="Mastering React & Next.js for Angular Developers" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Mastering React & Next.js for Angular Developers
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Core Foundations
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Core Foundations
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 1 — Components, State, and Lifecycle
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 2 — State and Effects in Action
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 3 — Advanced State Management
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 4 — Performance and Re-renders
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Building Applications
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Building Applications
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 5 — Routing and Navigation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Chapter 6 — Forms and User Input
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 6 — Forms and User Input
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-under-the-hood-how-react-handles-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Under the Hood — How React Handles Inputs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-controlled-vs-uncontrolled-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Controlled vs Uncontrolled Inputs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-managing-form-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Managing Form State
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-validation-strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Validation Strategies
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-libraries-for-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Libraries for Scale
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-advanced-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Advanced Inputs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-forms-in-nextjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Forms in Next.js
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-best-practices-pitfalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Best Practices &amp; Pitfalls
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-exercise-registration-multi-step-form" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Exercise — Registration &amp; Multi-Step Form
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      ✅ Chapter Recap
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 7 — Animations and Transitions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 8 — Testing React & Next.js Apps
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Going Deeper
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Going Deeper
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 9 — Advanced Next.js Features
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 10 — Architecture Choices
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Capstone
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Capstone
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chapter 11 — Production-Ready Capstone
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-under-the-hood-how-react-handles-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Under the Hood — How React Handles Inputs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-controlled-vs-uncontrolled-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Controlled vs Uncontrolled Inputs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-managing-form-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Managing Form State
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-validation-strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Validation Strategies
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-libraries-for-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Libraries for Scale
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-advanced-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Advanced Inputs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-forms-in-nextjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Forms in Next.js
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-best-practices-pitfalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Best Practices &amp; Pitfalls
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-exercise-registration-multi-step-form" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Exercise — Registration &amp; Multi-Step Form
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      ✅ Chapter Recap
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="chapter-6-forms-user-input">Chapter 6: Forms &amp; User Input</h1>
+<p>Forms are one of the biggest mental shifts for Angular developers moving into React. Angular treats forms as a <strong>first-class citizen</strong>: you get Reactive Forms (<code>FormGroup</code>, <code>FormControl</code>) and Template-Driven Forms (<code>ngModel</code>), validators, async checks, and a declarative API—all built into the framework. React, by contrast, gives you the DOM and event system, and leaves the rest up to you.  </p>
+<p>This is not a weakness—it’s a difference in philosophy. Angular says <em>forms are too important not to standardize</em>. React says <em>forms are too diverse to standardize</em>. As a result, React developers compose forms from primitives (controlled/uncontrolled inputs, state hooks, refs) or bring in lightweight libraries like <code>react-hook-form</code>.  </p>
+<p>Understanding this difference is crucial: if you carry Angular’s expectations straight into React, you may be frustrated. But once you see how React’s approach works, you’ll gain finer control and performance options than Angular sometimes allows.</p>
+<hr />
+<h2 id="1-under-the-hood-how-react-handles-inputs">1. Under the Hood — How React Handles Inputs</h2>
+<p>React uses a <strong>synthetic event system</strong> to normalize browser quirks. When you type into an input in React, here’s what happens:  </p>
+<ol>
+<li>Browser raises an <code>input</code> or <code>change</code> event.  </li>
+<li>React intercepts it through event delegation (registered at the document root).  </li>
+<li>Your <code>onChange</code> handler runs with a synthetic event.  </li>
+<li>If you’re using a controlled input, React updates component state.  </li>
+<li>On the next render, React sets the <code>value</code> prop on the DOM input.  </li>
+</ol>
+<p>This cycle makes controlled inputs predictable: React state is the <em>single source of truth</em>.  </p>
+<p>Angular mapping:<br />
+- <strong>Controlled input</strong> = Angular Reactive Forms (<code>FormControl</code> owns value).<br />
+- <strong>Uncontrolled input</strong> = Angular Template-Driven Forms (<code>ngModel</code> or DOM owns value).  </p>
+<hr />
+<h2 id="2-controlled-vs-uncontrolled-inputs">2. Controlled vs Uncontrolled Inputs</h2>
+<p><strong>Controlled inputs</strong>: every keystroke updates React state.  </p>
+<pre><code class="language-tsx">'use client';
+import { useState } from 'react';
+
+export default function ControlledExample() {
+  const [email, setEmail] = useState('');
+  return (
+    &lt;input
+      type=&quot;email&quot;
+      value={email}
+      onChange={e =&gt; setEmail(e.target.value)}
+      className=&quot;border p-2&quot;
+    /&gt;
+  );
+}
+</code></pre>
+<ul>
+<li>Pros: one source of truth, easy validation, predictable state.  </li>
+<li>Cons: every keystroke re-renders the component → can lag in very large forms.  </li>
+</ul>
+<p><strong>Uncontrolled inputs</strong>: value lives in the DOM until you read it via <code>ref</code>.  </p>
+<pre><code class="language-tsx">'use client';
+import { useRef } from 'react';
+
+export default function UncontrolledExample() {
+  const ref = useRef&lt;HTMLInputElement&gt;(null);
+
+  function handleSubmit() {
+    alert(ref.current?.value);
+  }
+
+  return (
+    &lt;&gt;
+      &lt;input type=&quot;text&quot; ref={ref} className=&quot;border p-2&quot; /&gt;
+      &lt;button onClick={handleSubmit}&gt;Submit&lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre>
+<ul>
+<li>Pros: fewer re-renders, better for performance in large forms.  </li>
+<li>Cons: less immediate control and validation.  </li>
+</ul>
+<hr />
+<h2 id="3-managing-form-state">3. Managing Form State</h2>
+<p>In Angular, you typically use <code>FormGroup</code> to aggregate controls. In React, you build this yourself.  </p>
+<p><strong>Option 1: Local State per Field</strong>  </p>
+<pre><code class="language-tsx">const [name, setName] = useState('');
+const [email, setEmail] = useState('');
+</code></pre>
+<p><strong>Option 2: Single Object + Reducer</strong>  </p>
+<pre><code class="language-tsx">'use client';
+import { useReducer } from 'react';
+
+function reducer(state: any, action: any) {
+  return { ...state, [action.field]: action.value };
+}
+
+export default function FormReducer() {
+  const [form, dispatch] = useReducer(reducer, { name: '', email: '' });
+  return (
+    &lt;&gt;
+      &lt;input
+        value={form.name}
+        onChange={e =&gt; dispatch({ field: 'name', value: e.target.value })}
+      /&gt;
+      &lt;input
+        value={form.email}
+        onChange={e =&gt; dispatch({ field: 'email', value: e.target.value })}
+      /&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre>
+<p>This feels like Angular’s <code>FormGroup</code>, where each field is a control and the group aggregates them.  </p>
+<p><strong>Option 3: Context for Multi-Step Forms</strong><br />
+For multi-step forms (wizard flows), React Context can persist form state across routes—similar to Angular services that store form state globally.  </p>
+<hr />
+<h2 id="4-validation-strategies">4. Validation Strategies</h2>
+<p>Validation in React is not built-in—you decide where and how it runs:  </p>
+<ul>
+<li><strong>Inline onChange</strong>: validate while typing (fast checks only).  </li>
+<li><strong>OnBlur</strong>: validate when the user leaves a field.  </li>
+<li><strong>OnSubmit</strong>: run full validation before sending.  </li>
+</ul>
+<p><strong>Cross-field validation</strong>  </p>
+<pre><code class="language-tsx">if (form.password !== form.confirmPassword) {
+  setError('Passwords do not match');
+}
+</code></pre>
+<p><strong>Async validation</strong> (like Angular’s <code>AsyncValidator</code>)  </p>
+<pre><code class="language-tsx">async function validateEmail(email: string) {
+  const res = await fetch(`/api/check-email?email=${email}`);
+  const { available } = await res.json();
+  return available;
+}
+</code></pre>
+<p>Best practice: debounce async checks to avoid hitting the server on every keystroke.  </p>
+<hr />
+<h2 id="5-libraries-for-scale">5. Libraries for Scale</h2>
+<p>Building forms by hand is fine for small apps. For enterprise-scale, use libraries.  </p>
+<ul>
+<li><strong>React Hook Form</strong>  </li>
+<li>Optimized for performance.  </li>
+<li>Registers inputs via refs, avoiding re-renders on keystrokes.  </li>
+<li>Perfect for large or complex forms.  </li>
+</ul>
+<pre><code class="language-tsx">'use client';
+import { useForm } from 'react-hook-form';
+
+export default function RegisterForm() {
+  const { register, handleSubmit, formState: { errors } } = useForm();
+  const onSubmit = (data: any) =&gt; console.log(data);
+
+  return (
+    &lt;form onSubmit={handleSubmit(onSubmit)}&gt;
+      &lt;input {...register('email', { required: true })} /&gt;
+      {errors.email &amp;&amp; &lt;p&gt;Email is required&lt;/p&gt;}
+      &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+</code></pre>
+<ul>
+<li><strong>Formik</strong>  </li>
+<li>More structured and declarative.  </li>
+<li>
+<p>Stores state in React, heavier than React Hook Form.  </p>
+</li>
+<li>
+<p><strong>Zod/Yup</strong>  </p>
+</li>
+<li>Schema-based validation libraries.  </li>
+<li>Integrate with React Hook Form or Formik for clean validation logic.  </li>
+</ul>
+<hr />
+<h2 id="6-advanced-inputs">6. Advanced Inputs</h2>
+<ul>
+<li><strong>File inputs</strong>: always uncontrolled; React doesn’t hold file objects in state.  </li>
+<li><strong>Checkboxes</strong>: controlled via <code>checked</code> prop.  </li>
+<li><strong>Radio groups</strong>: controlled via <code>checked</code> and <code>onChange</code>.  </li>
+<li><strong>Selects</strong>: controlled with <code>value</code> and <code>onChange</code>.  </li>
+<li><strong>Date pickers</strong>: often rely on third-party libraries (React doesn’t ship one).  </li>
+</ul>
+<p>Angular mapping: Angular ships wrappers for these; in React, you rely on HTML elements or ecosystem packages.  </p>
+<hr />
+<h2 id="7-forms-in-nextjs">7. Forms in Next.js</h2>
+<p>In Next.js, forms can take advantage of <strong>progressive enhancement</strong>:  </p>
+<ul>
+<li>HTML forms still work → server receives POST.  </li>
+<li>Next.js <strong>Server Actions</strong> let you call server functions directly from form submissions.  </li>
+</ul>
+<p>Example:  </p>
+<pre><code class="language-tsx">// app/register/page.tsx
+export default function RegisterPage() {
+  async function registerUser(formData: FormData) {
+    'use server';
+    const email = formData.get('email');
+    // server-side validation and persistence
+  }
+
+  return (
+    &lt;form action={registerUser}&gt;
+      &lt;input name=&quot;email&quot; /&gt;
+      &lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+</code></pre>
+<p>This is powerful: no client fetch is needed for simple forms. Angular developers will see this as similar to Angular services—but server actions cut boilerplate by colocating mutations directly with UI.  </p>
+<hr />
+<h2 id="8-best-practices-pitfalls">8. Best Practices &amp; Pitfalls</h2>
+<p>✅ Keep form state as local as possible.<br />
+✅ Use <code>react-hook-form</code> for large or performance-critical forms.<br />
+✅ Validate inline for simple rules, async/debounced for server checks.<br />
+✅ Always validate again on the server (security).<br />
+✅ Split large forms into subcomponents to isolate re-renders.  </p>
+<p>❌ Don’t put every keystroke into a global store—it kills performance.<br />
+❌ Don’t rely solely on client validation.<br />
+❌ Don’t re-render the whole form on every field update—use libraries to avoid this.  </p>
+<hr />
+<h2 id="9-exercise-registration-multi-step-form">9. Exercise — Registration &amp; Multi-Step Form</h2>
+<p><strong>Part 1: Registration Form</strong><br />
+- Email, password, confirm password.<br />
+- Inline validation: required fields.<br />
+- Async email availability check.<br />
+- Cross-field validation: password matches confirm.  </p>
+<p><strong>Part 2: Multi-Step Form</strong><br />
+- Step 1: account info.<br />
+- Step 2: profile details (name, avatar).<br />
+- Persist state across steps using Context.<br />
+- Submit to a Next.js Server Action for final persistence.  </p>
+<p>Angular mapping:<br />
+- Angular FormGroup with validators → React Hook Form + Zod schema.<br />
+- Angular async validator → debounced fetch to API.<br />
+- Angular multi-step wizard → React Context + layouts.  </p>
+<hr />
+<h2 id="chapter-recap">✅ Chapter Recap</h2>
+<ul>
+<li>Angular: forms are framework features; React: forms are built from primitives or libraries.  </li>
+<li>Controlled inputs = React state; Uncontrolled = DOM state.  </li>
+<li>Performance: controlled inputs can lag; libraries like React Hook Form optimize.  </li>
+<li>Validation: inline, cross-field, async, schema-based.  </li>
+<li>Next.js adds Server Actions for direct server-side persistence.  </li>
+<li>Exercise: registration + multi-step form.  </li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.56ea9cef.min.js"></script>
+      
+    
+  </body>
+</html>
